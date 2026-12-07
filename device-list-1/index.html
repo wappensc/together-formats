@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; img-src 'none'; script-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="The public definition of the TDSP document profile de.wappensc.together.format.device-list/1, the list of one person's documents and settings shared between their own devices, with its test vectors."
+    />
+    <title>Device list profile de.wappensc.together.format.device-list/1 – Together-Pad</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="canonical" href="https://wappensc.github.io/together-formats/device-list-1/" />
+  </head>
+  <body>
+    <header>Together-Pad · Document formats</header>
+    <main>
+      <h1>Device list: <code>de.wappensc.together.format.device-list/1</code></h1>
+
+      <dl class="facts">
+        <dt>Profile id</dt>
+        <dd><code>de.wappensc.together.format.device-list/1</code></dd>
+        <dt>Kind</dt>
+        <dd>A document profile of TDSP 2.0, the Together Document Sync Protocol</dd>
+        <dt>Status</dt>
+        <dd>
+          Final, 7 December 2026. From now on this definition changes only compatibly; an
+          incompatible change would be a new profile id with a new major version.
+        </dd>
+        <dt>Address</dt>
+        <dd><code>https://wappensc.github.io/together-formats/device-list-1/</code></dd>
+        <dt>Test vectors</dt>
+        <dd><a href="vectors.json">vectors.json</a></dd>
+        <dt>Repository</dt>
+        <dd><a href="https://github.com/wappensc/together-formats">github.com/wappensc/together-formats</a>, with this text and its vectors for every version</dd>
+        <dt>Terms</dt>
+        <dd>Anyone may implement this profile, without asking and without fee. Text and test vectors are under the MIT licence.</dd>
+        <dt>Maintained by</dt>
+        <dd>WappenSC, the maker of Together-Pad</dd>
+      </dl>
+
+      <section lang="de" class="note">
+        <p>
+          Diese Seite beschreibt das Format der Geräteliste, mit der Together-Pad die Liste der Dokumente und
+          einige Einstellungen einer Person zwischen ihren eigenen Geräten abgleicht, über eine Gruppe im
+          Messenger, in der nur ihr eigenes Konto ist. Sie richtet sich an Entwicklerinnen und Entwickler und
+          ist deshalb auf Englisch. Jede und jeder darf das Format umsetzen, ohne zu fragen und ohne Gebühr.
+        </p>
+      </section>
+
+      <h2 id="overview">1. Overview</h2>
+      <p>
+        In <a href="https://github.com/wappensc/tdsp">TDSP</a>, a document's content travels as updates of a
+        CRDT, and the document's <em>profile</em> says what those bytes mean (TDSP §5). This profile holds no
+        text. It holds the <strong>list of one person's documents</strong>, with what a device needs to join
+        each of them, and a few of the person's <strong>settings</strong>, and it is shared only between that
+        person's own devices: in a messenger group whose only member is the person's own account (TDSP,
+        Appendix G). A device that comes later reads the list and joins the person's documents without an
+        invitation; a document's text never travels in the list, it comes from the document's own group.
+      </p>
+      <p>
+        It is built on <a href="https://github.com/yjs/yjs">Yjs</a>. The whole content is <strong>one map of
+        strings</strong>, a <code>Y.Map</code> named <code>entries</code>. Each device writes only keys that
+        end in its own <em>device tag</em>, so two devices never write the same key: which entry is newer is
+        decided by the entries themselves (<a href="#reading">section 5</a>), never by how Yjs orders two
+        writes of one key.
+      </p>
+      <p>
+        MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119 and RFC 8174 when written in capitals.
+        <code>Y.Doc</code> is a Yjs document, and <code>Y.Map</code> is its shared map type, named as the
+        JavaScript library of Yjs names it. An implementation need not use that library: it interoperates if
+        it reads and writes the encodings below and merges as Yjs does.
+      </p>
+
+      <h2 id="prf-1">2. What TDSP asks of a profile</h2>
+      <p>
+        TDSP's requirement PRF-1 lists what every profile defines; PRF-7 asks a profile defined outside TDSP
+        to define each item publicly, with test vectors. Items 1 to 4 and 7 to 9 are the same as for TDSP's
+        own profile <code>yjs-paragraphs/1</code> (TDSP, Appendix A); they are restated here.
+      </p>
+      <div class="table">
+        <table>
+          <thead>
+            <tr><th>PRF-1 item</th><th>In this profile</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Update</td>
+              <td>
+                A <strong>Yjs update in encoding version 1</strong>, as <code>Y.encodeStateAsUpdate</code> writes
+                and <code>Y.applyUpdate</code> reads it (not the <code>…V2</code> functions). A full state and an
+                incremental change are the same format. Updates applied in any order, with duplicates, yield the
+                same state; an update whose predecessors are missing is held, not rejected.
+              </td>
+            </tr>
+            <tr>
+              <td>2. Missing predecessors</td>
+              <td>
+                Yjs holds such an update as pending (<code>store.pendingStructs</code>,
+                <code>store.pendingDs</code>); the Yjs client ids it carries name whose updates they are. What they
+                take is the byte length of the pending structs' update plus that of the pending delete set; giving
+                them up clears both, as if those updates had never arrived, so that an update that brings them
+                again applies as any other.
+              </td>
+            </tr>
+            <tr>
+              <td>3. State vector</td>
+              <td>
+                A <strong>Yjs state vector</strong> as <code>Y.encodeStateVector</code> writes it. An empty
+                document's is the single byte <code>00</code> (Base64 <code>AA==</code>).
+              </td>
+            </tr>
+            <tr>
+              <td>4. What a state vector lacks</td>
+              <td>
+                The structs the replica applied from each client's clock in the state vector on, and the delete
+                set of its applied items, as <code>Y.encodeStateAsUpdate(doc, stateVector)</code> writes them;
+                nothing it holds for missing predecessors (item 2). With the empty state vector, byte for byte the
+                full state. The <strong>update that holds nothing</strong>, the full state of an empty
+                <code>Y.Doc</code>, is the two bytes <code>00 00</code> (Base64 <code>AAA=</code>).
+              </td>
+            </tr>
+            <tr>
+              <td>5. Initial state</td>
+              <td>
+                The key <code>format</code> with the value <code>"1"</code> in <code>entries</code>, and nothing
+                else. The device that makes the list seeds it in one change.
+              </td>
+            </tr>
+            <tr>
+              <td>6. Plain-text projection</td>
+              <td>
+                <strong>Always empty</strong>, and no change of the document changes it: there is no text to
+                attribute to anyone, and nothing of the list is searched or shown as text.
+              </td>
+            </tr>
+            <tr>
+              <td>7. Splitting into pieces; indivisible units</td>
+              <td>
+                Each piece a Yjs update in encoding version 1 holding one contiguous run of one client's structs,
+                or a part of the delete set. Indivisible is one value in the map: a string of at most 16 KiB
+                (<a href="#values">section 4</a>), which keeps a frame of a few values far below any messenger's
+                limit.
+              </td>
+            </tr>
+            <tr>
+              <td>8. What a replica deleted</td>
+              <td>
+                The update of no structs and the delete set of the items the replica applied, nothing it holds
+                for missing predecessors (item 2), as <code>Y.encodeStateAsUpdate(doc, Y.encodeStateVector(doc))</code>
+                writes it in encoding version 1 while Yjs holds nothing pending. A document that deleted nothing
+                gives <code>00 00</code>.
+              </td>
+            </tr>
+            <tr>
+              <td>9. Reading without applying</td>
+              <td>
+                An update is read as <code>Y.decodeUpdate</code> reads it, every struct and the whole delete set,
+                and ends where its delete set ends; a state vector is read as <code>Y.decodeStateVector</code>
+                reads it and ends after its last entry. Bytes with anything after that are neither.
+              </td>
+            </tr>
+            <tr>
+              <td>Layers</td>
+              <td>None. A top-level shared type other than <code>entries</code> breaks the structure.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="structure">3. Structure and keys</h2>
+      <p>
+        The document has one top-level shared type, the <code>Y.Map</code> <code>entries</code>. Its values
+        are strings. Its keys are of three kinds:
+      </p>
+      <div class="table">
+        <table>
+          <thead>
+            <tr><th>Key</th><th>Value</th><th>Written by</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>format</code></td>
+              <td><code>"1"</code></td>
+              <td>The device that makes the list, once; never changed or deleted</td>
+            </tr>
+            <tr>
+              <td><code>pad/&lt;hash&gt;/&lt;device&gt;</code></td>
+              <td>The entry of one document, as that device last kept it (<a href="#values">section 4</a>)</td>
+              <td>Only the device whose tag is <code>&lt;device&gt;</code>; deleted by any device when dominated (<a href="#writing">section 6</a>)</td>
+            </tr>
+            <tr>
+              <td><code>settings/&lt;device&gt;</code></td>
+              <td>The person's shared settings, as that device last kept them</td>
+              <td>Only the device whose tag is <code>&lt;device&gt;</code>; deleted by any device when dominated</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>
+          <code>&lt;device&gt;</code> is a <strong>device tag</strong>: 1 to 64 characters of <code>A–Z</code>,
+          <code>a–z</code>, <code>0–9</code> and <code>-</code>. A device chooses its tag once, at random, and
+          keeps it. A device that reads back, under its own tag, a value it did not write — a copy of the same
+          device restored elsewhere — MUST take a new tag and from then on write under that one.
+        </li>
+        <li>
+          <code>&lt;hash&gt;</code> is the SHA-256 of the document's <code>documentId</code> (its UTF-8 bytes)
+          in lower-case hexadecimal, 64 characters. The key never names the documentId itself.
+        </li>
+      </ul>
+
+      <h2 id="values">4. Values</h2>
+      <p>
+        Every value under a <code>pad/</code> or <code>settings/</code> key is a JSON object, at most
+        <strong>16 KiB</strong> (16384 bytes) in UTF-8. Times are numbers of milliseconds since
+        1970-01-01T00:00:00Z and MAY have a fraction. Two values are the same when they are the same JSON value;
+        the order of members and the escaping of characters do not matter. A reader ignores members it does not
+        know, and a writer that changes an entry it read keeps them.
+      </p>
+      <h3 id="pad-entry">The entry of a document</h3>
+      <div class="table">
+        <table>
+          <thead>
+            <tr><th>Member</th><th>Type</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>version</code></td><td>number</td><td><code>1</code></td></tr>
+            <tr><td><code>documentId</code></td><td>string</td><td>The TDSP documentId; its SHA-256 is the key's <code>&lt;hash&gt;</code></td></tr>
+            <tr><td><code>profile</code></td><td>string, optional</td><td>The document's profile id; absent means <code>yjs-paragraphs/1</code>. Never this profile</td></tr>
+            <tr><td><code>messenger</code></td><td>string</td><td>The id of the messenger whose group carries the document</td></tr>
+            <tr><td><code>account</code></td><td>string</td><td>The person's account in that messenger; a device joins only with the same account</td></tr>
+            <tr><td><code>groupID</code></td><td>string</td><td>The messenger's id of the document's group</td></tr>
+            <tr><td><code>groupName</code></td><td>string</td><td>The group's name, as last seen</td></tr>
+            <tr><td><code>groupEncrypted</code></td><td>boolean</td><td>Whether the group is end-to-end encrypted</td></tr>
+            <tr><td><code>creator</code></td><td>member</td><td>Who made the document</td></tr>
+            <tr><td><code>members</code></td><td>array of members</td><td>The document's people, as last seen</td></tr>
+            <tr><td><code>title</code></td><td>string</td><td>The document's title</td></tr>
+            <tr><td><code>createdAt</code></td><td>time</td><td>When the document was made</td></tr>
+            <tr><td><code>trashedAt</code></td><td>time, optional</td><td>When it was moved to the trash; absent while it is not there</td></tr>
+            <tr><td><code>deletedAt</code></td><td>time, optional</td><td>When it was deleted for good; present only in a <em>grave</em></td></tr>
+            <tr><td><code>changedAt</code></td><td>time</td><td>When this device changed the entry, not when it was sent</td></tr>
+            <tr><td><code>device</code></td><td>string</td><td>The writing device's tag; MUST equal the key's <code>&lt;device&gt;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        A <em>member</em> is an object with the messenger's <code>id</code> of the person and, where known,
+        <code>displayName</code>; a reader ignores its other members. A <strong>grave</strong>, the entry of a
+        document deleted for good, keeps only <code>documentId</code>, <code>deletedAt</code>,
+        <code>changedAt</code>, <code>createdAt</code>, <code>device</code> and <code>version</code>; its
+        strings are empty, <code>groupEncrypted</code> is <code>false</code>, <code>creator</code> has an empty
+        <code>id</code>, and <code>members</code> is empty.
+      </p>
+      <h3 id="settings-value">The settings</h3>
+      <p>
+        An object with <code>changedAt</code>, <code>device</code> (the key's <code>&lt;device&gt;</code>) and
+        <code>values</code>: an object from a setting's name to its value, each one of
+        <code>{"bool": {"_0": true}}</code>, <code>{"string": {"_0": "…"}}</code> or
+        <code>{"data": {"_0": "&lt;Base64&gt;"}}</code>. The names are the application's; a reader applies the
+        ones it knows and leaves the others.
+      </p>
+
+      <h2 id="reading">5. Reading</h2>
+      <p>
+        A reader takes, for each document, the newest of its valid entries, and the newest valid settings.
+        An entry is <strong>valid</strong> when its key has one of the forms of
+        <a href="#structure">section 3</a>, its value is a JSON object of the form of
+        <a href="#values">section 4</a> within 16 KiB, the SHA-256 of its <code>documentId</code> is the key's
+        <code>&lt;hash&gt;</code>, its <code>device</code> is the key's <code>&lt;device&gt;</code>, and its
+        <code>profile</code> is not this profile. A reader ignores every other value.
+      </p>
+      <p>Of two entries of the same document, the newer is:</p>
+      <ol>
+        <li>a grave, over an entry that is none;</li>
+        <li>otherwise the one with the later <code>changedAt</code>;</li>
+        <li>otherwise the one whose <code>device</code> is greater, comparing the tags character by character.</li>
+      </ol>
+      <p>Of two settings, the one with the later <code>changedAt</code>, otherwise the greater <code>device</code>.</p>
+      <p>
+        A grave wins over every other entry of its document, so a document deleted for good on one device is
+        never brought back by another device's older entry.
+      </p>
+
+      <h2 id="writing">6. Writing</h2>
+      <ul>
+        <li>
+          A device writes <strong>only keys ending in its own tag</strong>, and never <code>format</code>. It
+          writes an entry only where its value differs from what the list holds under that key.
+        </li>
+        <li>
+          A device that joins a list another device made writes nothing before it holds the state another of
+          the person's devices answered (TDSP RSY-14). Then it writes only what that state lacks, or what it
+          changed itself later.
+        </li>
+        <li>
+          <strong>Pruning.</strong> Any device MAY delete a <code>pad/</code> key whose entry another valid
+          entry of the same document dominates (<a href="#reading">section 5</a>), and a
+          <code>settings/</code> key that other valid settings dominate; never <code>format</code>, never the
+          winner. A delete in Yjs never removes a value its owner set concurrently, so an owner's newer write
+          survives a prune.
+        </li>
+        <li>An entry or settings of more than 16 KiB is not written.</li>
+      </ul>
+
+      <h2 id="unknown">7. What a reader does not know</h2>
+      <p>
+        A key of none of the forms of <a href="#structure">section 3</a> is kept unchanged and ignored: a later
+        revision of this version may add one, and an older device passes it on as it is. It is no violation.
+        A <code>format</code> other than <code>"1"</code>, a value that is no JSON under a known key, a value
+        that is no string, or a top-level shared type other than <code>entries</code> is a violation; a reader
+        ignores such a value and keeps reading the rest.
+      </p>
+
+      <h2 id="group">8. Where the list travels</h2>
+      <p>
+        The list is a TDSP document like any other, but it is not one to show. It travels in a group whose
+        <strong>only member is the person's own account</strong>, which the application makes for it and marks
+        as the device list in a way its messenger lets a device read before it can decrypt anything. Devices
+        find the list by that mark, never by the group's name or picture. No other document is bound to that
+        group, and the list is bound to no other group. Only frames whose sender is the person's own account
+        count. Ending the list — the person deletes the synced data — means the account leaves the group, which
+        ends it for every one of the person's devices.
+      </p>
+      <p>
+        What the list holds is as confidential as the messenger keeps that group: titles, group names and the
+        people of all of the person's documents go to every device of the account. The messenger's server
+        sees that the group exists.
+      </p>
+
+      <h2 id="vectors">9. Test vectors</h2>
+      <p>
+        <a href="vectors.json">vectors.json</a> holds the test vectors PRF-7 asks for. For each vector:
+      </p>
+      <ul>
+        <li><code>updates</code>: Yjs updates in encoding version 1, Base64, in the order they were made;</li>
+        <li><code>state</code>: the state they yield, as one update; <code>stateVector</code>: its state vector; both Base64;</li>
+        <li><code>entries</code>: every key of <code>entries</code> with its string value, keys sorted;</li>
+        <li><code>beside</code>: the names of other top-level shared types;</li>
+        <li>
+          <code>violations</code>: how the state departs from this profile, one sentence each; empty when it
+          conforms;
+        </li>
+        <li><code>projection</code>: the plain-text projection, always empty.</li>
+      </ul>
+      <p>
+        An implementation passes a vector when its updates, applied to an empty document in any order and with
+        duplicates, give those entries, that state vector and that verdict. Values are examples, written as the
+        application writes them; the documentIds, accounts and groups are made up.
+      </p>
+      <div class="table">
+        <table>
+          <thead>
+            <tr><th>Vector</th><th>Shows</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>initial-state</code></td><td>A new list: only <code>format</code></td></tr>
+            <tr><td><code>one-device</code></td><td>One device's entry of a document and its settings, under its own tag</td></tr>
+            <tr><td><code>two-devices</code></td><td>A second device's newer entry of the same document under its own key; both stay</td></tr>
+            <tr><td><code>pruned</code></td><td>The dominated entry deleted by the other device</td></tr>
+            <tr><td><code>concurrent</code></td><td>Three devices writing at once; all keys stay</td></tr>
+            <tr><td><code>grave-and-unknown-key</code></td><td>A grave, and a key this version does not know, kept</td></tr>
+            <tr><td><code>violations</code></td><td>A value that is no JSON and a wrong <code>format</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="versions">10. Versions</h2>
+      <p>Version 1: draft of 6 December 2026, final on 7 December 2026.</p>
+    </main>
+    <footer>
+      <a href="https://together-pad.com/impressum.html" hreflang="de" lang="de">Impressum</a> /
+      <a href="https://together-pad.com/en/legal-notice.html" hreflang="en" lang="en">Legal notice</a>
+      ·
+      <a href="https://together-pad.com/datenschutz.html" hreflang="de" lang="de">Datenschutz</a> /
+      <a href="https://together-pad.com/en/privacy.html" hreflang="en" lang="en">Privacy</a>
+    </footer>
+  </body>
+</html>

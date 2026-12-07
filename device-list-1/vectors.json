@@ -1,0 +1,145 @@
+{
+  "profile": "de.wappensc.together.format.device-list/1",
+  "definition": "https://wappensc.github.io/together-formats/device-list-1/",
+  "about": [
+    "Test vectors of the document profile de.wappensc.together.format.device-list/1, defined at the address under definition.",
+    "updates: Yjs updates in encoding version 1, Base64. Applied to an empty Yjs document in any order, with duplicates, they yield the state described here.",
+    "state: that state as one update; stateVector: its state vector; both Base64.",
+    "entries: the root Y.Map named entries, every key with its string value, keys sorted. beside: the names of other top-level shared types.",
+    "violations: how the state departs from the profile, one sentence each; empty when it conforms. A key the profile does not know is no violation.",
+    "projection: the plain-text projection, which is always empty.",
+    "Values are examples. A pad key is pad/<SHA-256 of the documentId in lower-case hex>/<device>, a settings key settings/<device>; a device writes only keys ending in its own tag."
+  ],
+  "vectors": [
+    {
+      "name": "initial-state",
+      "description": "A new device list: the root map entries holds only the key format with the value \"1\".",
+      "updates": [
+        "AQEBACgBB2VudHJpZXMGZm9ybWF0AXcBMQA="
+      ],
+      "state": "AQEBACgBB2VudHJpZXMGZm9ybWF0AXcBMQA=",
+      "stateVector": "AQEB",
+      "entries": {
+        "format": "1"
+      },
+      "beside": [],
+      "violations": [],
+      "projection": ""
+    },
+    {
+      "name": "one-device",
+      "description": "One device writes the entry of one document and its settings, each under a key ending in its own tag. The key of a document names the SHA-256 of its documentId, never the documentId itself.",
+      "updates": [
+        "AQEBACgBB2VudHJpZXMGZm9ybWF0AXcBMQA=",
+        "AQIBASgBB2VudHJpZXNNcGFkL2NlNjM2NmY4OTdkNjhhMTU0NDg1ZDdiMDIwNzc1OWRkZjQ3YWUyMTA5OWU3YjU0NDViOGQwM2VkNDQ3OWUzMDQvZGV2aWNlLWEBd7oDeyJhY2NvdW50IjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmciLCJjaGFuZ2VkQXQiOjE3NjQ1NDcyMDAwMDAsImNyZWF0ZWRBdCI6MTc2NDU0NzIwMDAwMCwiY3JlYXRvciI6eyJkaXNwbGF5TmFtZSI6IlNvbWVvbmUiLCJpZCI6IkBzb21lb25lOmV4YW1wbGUub3JnIn0sImRldmljZSI6ImRldmljZS1hIiwiZG9jdW1lbnRJZCI6ImRvY3VtZW50LXBsYW4iLCJncm91cEVuY3J5cHRlZCI6dHJ1ZSwiZ3JvdXBJRCI6IiFncm91cDpleGFtcGxlLm9yZyIsImdyb3VwTmFtZSI6IlRHUDogUGxhbiIsIm1lbWJlcnMiOlt7ImRpc3BsYXlOYW1lIjoiU29tZW9uZSIsImlkIjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmcifV0sIm1lc3NlbmdlciI6ImV4YW1wbGUiLCJwcm9maWxlIjoiZGUud2FwcGVuc2MudG9nZXRoZXIuZm9ybWF0LnJpY2h0ZXh0LzEiLCJ0aXRsZSI6IlBsYW4iLCJ2ZXJzaW9uIjoxfSgBB2VudHJpZXMRc2V0dGluZ3MvZGV2aWNlLWEBd157ImNoYW5nZWRBdCI6MTc2NDU0NzIwMDAwMCwiZGV2aWNlIjoiZGV2aWNlLWEiLCJ2YWx1ZXMiOnsiYXV0aG9yQ29sb3JzIjp7ImJvb2wiOnsiXzAiOnRydWV9fX19AA=="
+      ],
+      "state": "AQMBACgBB2VudHJpZXMGZm9ybWF0AXcBMSgBB2VudHJpZXNNcGFkL2NlNjM2NmY4OTdkNjhhMTU0NDg1ZDdiMDIwNzc1OWRkZjQ3YWUyMTA5OWU3YjU0NDViOGQwM2VkNDQ3OWUzMDQvZGV2aWNlLWEBd7oDeyJhY2NvdW50IjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmciLCJjaGFuZ2VkQXQiOjE3NjQ1NDcyMDAwMDAsImNyZWF0ZWRBdCI6MTc2NDU0NzIwMDAwMCwiY3JlYXRvciI6eyJkaXNwbGF5TmFtZSI6IlNvbWVvbmUiLCJpZCI6IkBzb21lb25lOmV4YW1wbGUub3JnIn0sImRldmljZSI6ImRldmljZS1hIiwiZG9jdW1lbnRJZCI6ImRvY3VtZW50LXBsYW4iLCJncm91cEVuY3J5cHRlZCI6dHJ1ZSwiZ3JvdXBJRCI6IiFncm91cDpleGFtcGxlLm9yZyIsImdyb3VwTmFtZSI6IlRHUDogUGxhbiIsIm1lbWJlcnMiOlt7ImRpc3BsYXlOYW1lIjoiU29tZW9uZSIsImlkIjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmcifV0sIm1lc3NlbmdlciI6ImV4YW1wbGUiLCJwcm9maWxlIjoiZGUud2FwcGVuc2MudG9nZXRoZXIuZm9ybWF0LnJpY2h0ZXh0LzEiLCJ0aXRsZSI6IlBsYW4iLCJ2ZXJzaW9uIjoxfSgBB2VudHJpZXMRc2V0dGluZ3MvZGV2aWNlLWEBd157ImNoYW5nZWRBdCI6MTc2NDU0NzIwMDAwMCwiZGV2aWNlIjoiZGV2aWNlLWEiLCJ2YWx1ZXMiOnsiYXV0aG9yQ29sb3JzIjp7ImJvb2wiOnsiXzAiOnRydWV9fX19AA==",
+      "stateVector": "AQED",
+      "entries": {
+        "format": "1",
+        "pad/ce6366f897d68a154485d7b0207759ddf47ae21099e7b5445b8d03ed4479e304/device-a": "{\"account\":\"@someone:example.org\",\"changedAt\":1764547200000,\"createdAt\":1764547200000,\"creator\":{\"displayName\":\"Someone\",\"id\":\"@someone:example.org\"},\"device\":\"device-a\",\"documentId\":\"document-plan\",\"groupEncrypted\":true,\"groupID\":\"!group:example.org\",\"groupName\":\"TGP: Plan\",\"members\":[{\"displayName\":\"Someone\",\"id\":\"@someone:example.org\"}],\"messenger\":\"example\",\"profile\":\"de.wappensc.together.format.richtext/1\",\"title\":\"Plan\",\"version\":1}",
+        "settings/device-a": "{\"changedAt\":1764547200000,\"device\":\"device-a\",\"values\":{\"authorColors\":{\"bool\":{\"_0\":true}}}}"
+      },
+      "beside": [],
+      "violations": [],
+      "projection": ""
+    },
+    {
+      "name": "two-devices",
+      "description": "A second device, holding the first device's state, writes a newer entry of the same document under its own key. Both keys stay; a reader takes the newer entry (a deletion first, then the later changedAt, then the device).",
+      "updates": [
+        "AQEBACgBB2VudHJpZXMGZm9ybWF0AXcBMQA=",
+        "AQEBASgBB2VudHJpZXNNcGFkL2NlNjM2NmY4OTdkNjhhMTU0NDg1ZDdiMDIwNzc1OWRkZjQ3YWUyMTA5OWU3YjU0NDViOGQwM2VkNDQ3OWUzMDQvZGV2aWNlLWEBd7oDeyJhY2NvdW50IjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmciLCJjaGFuZ2VkQXQiOjE3NjQ1NDcyMDAwMDAsImNyZWF0ZWRBdCI6MTc2NDU0NzIwMDAwMCwiY3JlYXRvciI6eyJkaXNwbGF5TmFtZSI6IlNvbWVvbmUiLCJpZCI6IkBzb21lb25lOmV4YW1wbGUub3JnIn0sImRldmljZSI6ImRldmljZS1hIiwiZG9jdW1lbnRJZCI6ImRvY3VtZW50LXBsYW4iLCJncm91cEVuY3J5cHRlZCI6dHJ1ZSwiZ3JvdXBJRCI6IiFncm91cDpleGFtcGxlLm9yZyIsImdyb3VwTmFtZSI6IlRHUDogUGxhbiIsIm1lbWJlcnMiOlt7ImRpc3BsYXlOYW1lIjoiU29tZW9uZSIsImlkIjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmcifV0sIm1lc3NlbmdlciI6ImV4YW1wbGUiLCJwcm9maWxlIjoiZGUud2FwcGVuc2MudG9nZXRoZXIuZm9ybWF0LnJpY2h0ZXh0LzEiLCJ0aXRsZSI6IlBsYW4iLCJ2ZXJzaW9uIjoxfQA=",
+        "AQECACgBB2VudHJpZXNNcGFkL2NlNjM2NmY4OTdkNjhhMTU0NDg1ZDdiMDIwNzc1OWRkZjQ3YWUyMTA5OWU3YjU0NDViOGQwM2VkNDQ3OWUzMDQvZGV2aWNlLWIBd8wDeyJhY2NvdW50IjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmciLCJjaGFuZ2VkQXQiOjE3NjQ1NTA4MDAwMDAsImNyZWF0ZWRBdCI6MTc2NDU0NzIwMDAwMCwiY3JlYXRvciI6eyJkaXNwbGF5TmFtZSI6IlNvbWVvbmUiLCJpZCI6IkBzb21lb25lOmV4YW1wbGUub3JnIn0sImRldmljZSI6ImRldmljZS1iIiwiZG9jdW1lbnRJZCI6ImRvY3VtZW50LXBsYW4iLCJncm91cEVuY3J5cHRlZCI6dHJ1ZSwiZ3JvdXBJRCI6IiFncm91cDpleGFtcGxlLm9yZyIsImdyb3VwTmFtZSI6IlRHUDogUGxhbiwgcmVuYW1lZCIsIm1lbWJlcnMiOlt7ImRpc3BsYXlOYW1lIjoiU29tZW9uZSIsImlkIjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmcifV0sIm1lc3NlbmdlciI6ImV4YW1wbGUiLCJwcm9maWxlIjoiZGUud2FwcGVuc2MudG9nZXRoZXIuZm9ybWF0LnJpY2h0ZXh0LzEiLCJ0aXRsZSI6IlBsYW4sIHJlbmFtZWQiLCJ2ZXJzaW9uIjoxfQA="
+      ],
+      "state": "AgECACgBB2VudHJpZXNNcGFkL2NlNjM2NmY4OTdkNjhhMTU0NDg1ZDdiMDIwNzc1OWRkZjQ3YWUyMTA5OWU3YjU0NDViOGQwM2VkNDQ3OWUzMDQvZGV2aWNlLWIBd8wDeyJhY2NvdW50IjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmciLCJjaGFuZ2VkQXQiOjE3NjQ1NTA4MDAwMDAsImNyZWF0ZWRBdCI6MTc2NDU0NzIwMDAwMCwiY3JlYXRvciI6eyJkaXNwbGF5TmFtZSI6IlNvbWVvbmUiLCJpZCI6IkBzb21lb25lOmV4YW1wbGUub3JnIn0sImRldmljZSI6ImRldmljZS1iIiwiZG9jdW1lbnRJZCI6ImRvY3VtZW50LXBsYW4iLCJncm91cEVuY3J5cHRlZCI6dHJ1ZSwiZ3JvdXBJRCI6IiFncm91cDpleGFtcGxlLm9yZyIsImdyb3VwTmFtZSI6IlRHUDogUGxhbiwgcmVuYW1lZCIsIm1lbWJlcnMiOlt7ImRpc3BsYXlOYW1lIjoiU29tZW9uZSIsImlkIjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmcifV0sIm1lc3NlbmdlciI6ImV4YW1wbGUiLCJwcm9maWxlIjoiZGUud2FwcGVuc2MudG9nZXRoZXIuZm9ybWF0LnJpY2h0ZXh0LzEiLCJ0aXRsZSI6IlBsYW4sIHJlbmFtZWQiLCJ2ZXJzaW9uIjoxfQIBACgBB2VudHJpZXMGZm9ybWF0AXcBMSgBB2VudHJpZXNNcGFkL2NlNjM2NmY4OTdkNjhhMTU0NDg1ZDdiMDIwNzc1OWRkZjQ3YWUyMTA5OWU3YjU0NDViOGQwM2VkNDQ3OWUzMDQvZGV2aWNlLWEBd7oDeyJhY2NvdW50IjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmciLCJjaGFuZ2VkQXQiOjE3NjQ1NDcyMDAwMDAsImNyZWF0ZWRBdCI6MTc2NDU0NzIwMDAwMCwiY3JlYXRvciI6eyJkaXNwbGF5TmFtZSI6IlNvbWVvbmUiLCJpZCI6IkBzb21lb25lOmV4YW1wbGUub3JnIn0sImRldmljZSI6ImRldmljZS1hIiwiZG9jdW1lbnRJZCI6ImRvY3VtZW50LXBsYW4iLCJncm91cEVuY3J5cHRlZCI6dHJ1ZSwiZ3JvdXBJRCI6IiFncm91cDpleGFtcGxlLm9yZyIsImdyb3VwTmFtZSI6IlRHUDogUGxhbiIsIm1lbWJlcnMiOlt7ImRpc3BsYXlOYW1lIjoiU29tZW9uZSIsImlkIjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmcifV0sIm1lc3NlbmdlciI6ImV4YW1wbGUiLCJwcm9maWxlIjoiZGUud2FwcGVuc2MudG9nZXRoZXIuZm9ybWF0LnJpY2h0ZXh0LzEiLCJ0aXRsZSI6IlBsYW4iLCJ2ZXJzaW9uIjoxfQA=",
+      "stateVector": "AgIBAQI=",
+      "entries": {
+        "format": "1",
+        "pad/ce6366f897d68a154485d7b0207759ddf47ae21099e7b5445b8d03ed4479e304/device-a": "{\"account\":\"@someone:example.org\",\"changedAt\":1764547200000,\"createdAt\":1764547200000,\"creator\":{\"displayName\":\"Someone\",\"id\":\"@someone:example.org\"},\"device\":\"device-a\",\"documentId\":\"document-plan\",\"groupEncrypted\":true,\"groupID\":\"!group:example.org\",\"groupName\":\"TGP: Plan\",\"members\":[{\"displayName\":\"Someone\",\"id\":\"@someone:example.org\"}],\"messenger\":\"example\",\"profile\":\"de.wappensc.together.format.richtext/1\",\"title\":\"Plan\",\"version\":1}",
+        "pad/ce6366f897d68a154485d7b0207759ddf47ae21099e7b5445b8d03ed4479e304/device-b": "{\"account\":\"@someone:example.org\",\"changedAt\":1764550800000,\"createdAt\":1764547200000,\"creator\":{\"displayName\":\"Someone\",\"id\":\"@someone:example.org\"},\"device\":\"device-b\",\"documentId\":\"document-plan\",\"groupEncrypted\":true,\"groupID\":\"!group:example.org\",\"groupName\":\"TGP: Plan, renamed\",\"members\":[{\"displayName\":\"Someone\",\"id\":\"@someone:example.org\"}],\"messenger\":\"example\",\"profile\":\"de.wappensc.together.format.richtext/1\",\"title\":\"Plan, renamed\",\"version\":1}"
+      },
+      "beside": [],
+      "violations": [],
+      "projection": ""
+    },
+    {
+      "name": "pruned",
+      "description": "The two-devices vector, then the second device deletes the first device's key, which the newer entry dominates. Any device may delete a dominated key; a deletion in Yjs never removes a value its owner wrote concurrently.",
+      "updates": [
+        "AQEBACgBB2VudHJpZXMGZm9ybWF0AXcBMQA=",
+        "AQEBASgBB2VudHJpZXNNcGFkL2NlNjM2NmY4OTdkNjhhMTU0NDg1ZDdiMDIwNzc1OWRkZjQ3YWUyMTA5OWU3YjU0NDViOGQwM2VkNDQ3OWUzMDQvZGV2aWNlLWEBd7oDeyJhY2NvdW50IjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmciLCJjaGFuZ2VkQXQiOjE3NjQ1NDcyMDAwMDAsImNyZWF0ZWRBdCI6MTc2NDU0NzIwMDAwMCwiY3JlYXRvciI6eyJkaXNwbGF5TmFtZSI6IlNvbWVvbmUiLCJpZCI6IkBzb21lb25lOmV4YW1wbGUub3JnIn0sImRldmljZSI6ImRldmljZS1hIiwiZG9jdW1lbnRJZCI6ImRvY3VtZW50LXBsYW4iLCJncm91cEVuY3J5cHRlZCI6dHJ1ZSwiZ3JvdXBJRCI6IiFncm91cDpleGFtcGxlLm9yZyIsImdyb3VwTmFtZSI6IlRHUDogUGxhbiIsIm1lbWJlcnMiOlt7ImRpc3BsYXlOYW1lIjoiU29tZW9uZSIsImlkIjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmcifV0sIm1lc3NlbmdlciI6ImV4YW1wbGUiLCJwcm9maWxlIjoiZGUud2FwcGVuc2MudG9nZXRoZXIuZm9ybWF0LnJpY2h0ZXh0LzEiLCJ0aXRsZSI6IlBsYW4iLCJ2ZXJzaW9uIjoxfQA=",
+        "AQECACgBB2VudHJpZXNNcGFkL2NlNjM2NmY4OTdkNjhhMTU0NDg1ZDdiMDIwNzc1OWRkZjQ3YWUyMTA5OWU3YjU0NDViOGQwM2VkNDQ3OWUzMDQvZGV2aWNlLWIBd8wDeyJhY2NvdW50IjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmciLCJjaGFuZ2VkQXQiOjE3NjQ1NTA4MDAwMDAsImNyZWF0ZWRBdCI6MTc2NDU0NzIwMDAwMCwiY3JlYXRvciI6eyJkaXNwbGF5TmFtZSI6IlNvbWVvbmUiLCJpZCI6IkBzb21lb25lOmV4YW1wbGUub3JnIn0sImRldmljZSI6ImRldmljZS1iIiwiZG9jdW1lbnRJZCI6ImRvY3VtZW50LXBsYW4iLCJncm91cEVuY3J5cHRlZCI6dHJ1ZSwiZ3JvdXBJRCI6IiFncm91cDpleGFtcGxlLm9yZyIsImdyb3VwTmFtZSI6IlRHUDogUGxhbiwgcmVuYW1lZCIsIm1lbWJlcnMiOlt7ImRpc3BsYXlOYW1lIjoiU29tZW9uZSIsImlkIjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmcifV0sIm1lc3NlbmdlciI6ImV4YW1wbGUiLCJwcm9maWxlIjoiZGUud2FwcGVuc2MudG9nZXRoZXIuZm9ybWF0LnJpY2h0ZXh0LzEiLCJ0aXRsZSI6IlBsYW4sIHJlbmFtZWQiLCJ2ZXJzaW9uIjoxfQA=",
+        "AAEBAQEB"
+      ],
+      "state": "AgECACgBB2VudHJpZXNNcGFkL2NlNjM2NmY4OTdkNjhhMTU0NDg1ZDdiMDIwNzc1OWRkZjQ3YWUyMTA5OWU3YjU0NDViOGQwM2VkNDQ3OWUzMDQvZGV2aWNlLWIBd8wDeyJhY2NvdW50IjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmciLCJjaGFuZ2VkQXQiOjE3NjQ1NTA4MDAwMDAsImNyZWF0ZWRBdCI6MTc2NDU0NzIwMDAwMCwiY3JlYXRvciI6eyJkaXNwbGF5TmFtZSI6IlNvbWVvbmUiLCJpZCI6IkBzb21lb25lOmV4YW1wbGUub3JnIn0sImRldmljZSI6ImRldmljZS1iIiwiZG9jdW1lbnRJZCI6ImRvY3VtZW50LXBsYW4iLCJncm91cEVuY3J5cHRlZCI6dHJ1ZSwiZ3JvdXBJRCI6IiFncm91cDpleGFtcGxlLm9yZyIsImdyb3VwTmFtZSI6IlRHUDogUGxhbiwgcmVuYW1lZCIsIm1lbWJlcnMiOlt7ImRpc3BsYXlOYW1lIjoiU29tZW9uZSIsImlkIjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmcifV0sIm1lc3NlbmdlciI6ImV4YW1wbGUiLCJwcm9maWxlIjoiZGUud2FwcGVuc2MudG9nZXRoZXIuZm9ybWF0LnJpY2h0ZXh0LzEiLCJ0aXRsZSI6IlBsYW4sIHJlbmFtZWQiLCJ2ZXJzaW9uIjoxfQIBACgBB2VudHJpZXMGZm9ybWF0AXcBMSEBB2VudHJpZXNNcGFkL2NlNjM2NmY4OTdkNjhhMTU0NDg1ZDdiMDIwNzc1OWRkZjQ3YWUyMTA5OWU3YjU0NDViOGQwM2VkNDQ3OWUzMDQvZGV2aWNlLWEBAQEBAQE=",
+      "stateVector": "AgIBAQI=",
+      "entries": {
+        "format": "1",
+        "pad/ce6366f897d68a154485d7b0207759ddf47ae21099e7b5445b8d03ed4479e304/device-b": "{\"account\":\"@someone:example.org\",\"changedAt\":1764550800000,\"createdAt\":1764547200000,\"creator\":{\"displayName\":\"Someone\",\"id\":\"@someone:example.org\"},\"device\":\"device-b\",\"documentId\":\"document-plan\",\"groupEncrypted\":true,\"groupID\":\"!group:example.org\",\"groupName\":\"TGP: Plan, renamed\",\"members\":[{\"displayName\":\"Someone\",\"id\":\"@someone:example.org\"}],\"messenger\":\"example\",\"profile\":\"de.wappensc.together.format.richtext/1\",\"title\":\"Plan, renamed\",\"version\":1}"
+      },
+      "beside": [],
+      "violations": [],
+      "projection": ""
+    },
+    {
+      "name": "concurrent",
+      "description": "Three devices. The second and third, each holding the first device's update, write their own keys at the same time. Applied in any order, the updates yield one state with all keys: no two devices ever write the same key.",
+      "updates": [
+        "AQEBACgBB2VudHJpZXMGZm9ybWF0AXcBMQA=",
+        "AQECACgBB2VudHJpZXNNcGFkL2NlNjM2NmY4OTdkNjhhMTU0NDg1ZDdiMDIwNzc1OWRkZjQ3YWUyMTA5OWU3YjU0NDViOGQwM2VkNDQ3OWUzMDQvZGV2aWNlLWIBd7oDeyJhY2NvdW50IjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmciLCJjaGFuZ2VkQXQiOjE3NjQ1NTA4MDAwMDAsImNyZWF0ZWRBdCI6MTc2NDU0NzIwMDAwMCwiY3JlYXRvciI6eyJkaXNwbGF5TmFtZSI6IlNvbWVvbmUiLCJpZCI6IkBzb21lb25lOmV4YW1wbGUub3JnIn0sImRldmljZSI6ImRldmljZS1iIiwiZG9jdW1lbnRJZCI6ImRvY3VtZW50LXBsYW4iLCJncm91cEVuY3J5cHRlZCI6dHJ1ZSwiZ3JvdXBJRCI6IiFncm91cDpleGFtcGxlLm9yZyIsImdyb3VwTmFtZSI6IlRHUDogUGxhbiIsIm1lbWJlcnMiOlt7ImRpc3BsYXlOYW1lIjoiU29tZW9uZSIsImlkIjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmcifV0sIm1lc3NlbmdlciI6ImV4YW1wbGUiLCJwcm9maWxlIjoiZGUud2FwcGVuc2MudG9nZXRoZXIuZm9ybWF0LnJpY2h0ZXh0LzEiLCJ0aXRsZSI6IlBsYW4iLCJ2ZXJzaW9uIjoxfQA=",
+        "AQIDACgBB2VudHJpZXNNcGFkLzE5Y2E4NTQwNzdmZWFmMDhmZTdiNmNhMjcyNGJmNjM2ZmI0YzMzZDQzNTRhOGI2OWY1OWRmMDRkMWMyOTQ1YjgvZGV2aWNlLWMBd70DeyJhY2NvdW50IjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmciLCJjaGFuZ2VkQXQiOjE3NjQ1NTQ0MDAwMDAsImNyZWF0ZWRBdCI6MTc2NDU0NzIwMDAwMCwiY3JlYXRvciI6eyJkaXNwbGF5TmFtZSI6IlNvbWVvbmUiLCJpZCI6IkBzb21lb25lOmV4YW1wbGUub3JnIn0sImRldmljZSI6ImRldmljZS1jIiwiZG9jdW1lbnRJZCI6ImRvY3VtZW50LW5vdGVzIiwiZ3JvdXBFbmNyeXB0ZWQiOnRydWUsImdyb3VwSUQiOiIhZ3JvdXA6ZXhhbXBsZS5vcmciLCJncm91cE5hbWUiOiJUR1A6IE5vdGVzIiwibWVtYmVycyI6W3siZGlzcGxheU5hbWUiOiJTb21lb25lIiwiaWQiOiJAc29tZW9uZTpleGFtcGxlLm9yZyJ9XSwibWVzc2VuZ2VyIjoiZXhhbXBsZSIsInByb2ZpbGUiOiJkZS53YXBwZW5zYy50b2dldGhlci5mb3JtYXQucmljaHRleHQvMSIsInRpdGxlIjoiTm90ZXMiLCJ2ZXJzaW9uIjoxfSgBB2VudHJpZXMRc2V0dGluZ3MvZGV2aWNlLWMBd157ImNoYW5nZWRBdCI6MTc2NDU1NDQwMDAwMCwiZGV2aWNlIjoiZGV2aWNlLWMiLCJ2YWx1ZXMiOnsiYXV0aG9yQ29sb3JzIjp7ImJvb2wiOnsiXzAiOnRydWV9fX19AA=="
+      ],
+      "state": "AwIDACgBB2VudHJpZXNNcGFkLzE5Y2E4NTQwNzdmZWFmMDhmZTdiNmNhMjcyNGJmNjM2ZmI0YzMzZDQzNTRhOGI2OWY1OWRmMDRkMWMyOTQ1YjgvZGV2aWNlLWMBd70DeyJhY2NvdW50IjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmciLCJjaGFuZ2VkQXQiOjE3NjQ1NTQ0MDAwMDAsImNyZWF0ZWRBdCI6MTc2NDU0NzIwMDAwMCwiY3JlYXRvciI6eyJkaXNwbGF5TmFtZSI6IlNvbWVvbmUiLCJpZCI6IkBzb21lb25lOmV4YW1wbGUub3JnIn0sImRldmljZSI6ImRldmljZS1jIiwiZG9jdW1lbnRJZCI6ImRvY3VtZW50LW5vdGVzIiwiZ3JvdXBFbmNyeXB0ZWQiOnRydWUsImdyb3VwSUQiOiIhZ3JvdXA6ZXhhbXBsZS5vcmciLCJncm91cE5hbWUiOiJUR1A6IE5vdGVzIiwibWVtYmVycyI6W3siZGlzcGxheU5hbWUiOiJTb21lb25lIiwiaWQiOiJAc29tZW9uZTpleGFtcGxlLm9yZyJ9XSwibWVzc2VuZ2VyIjoiZXhhbXBsZSIsInByb2ZpbGUiOiJkZS53YXBwZW5zYy50b2dldGhlci5mb3JtYXQucmljaHRleHQvMSIsInRpdGxlIjoiTm90ZXMiLCJ2ZXJzaW9uIjoxfSgBB2VudHJpZXMRc2V0dGluZ3MvZGV2aWNlLWMBd157ImNoYW5nZWRBdCI6MTc2NDU1NDQwMDAwMCwiZGV2aWNlIjoiZGV2aWNlLWMiLCJ2YWx1ZXMiOnsiYXV0aG9yQ29sb3JzIjp7ImJvb2wiOnsiXzAiOnRydWV9fX19AQIAKAEHZW50cmllc01wYWQvY2U2MzY2Zjg5N2Q2OGExNTQ0ODVkN2IwMjA3NzU5ZGRmNDdhZTIxMDk5ZTdiNTQ0NWI4ZDAzZWQ0NDc5ZTMwNC9kZXZpY2UtYgF3ugN7ImFjY291bnQiOiJAc29tZW9uZTpleGFtcGxlLm9yZyIsImNoYW5nZWRBdCI6MTc2NDU1MDgwMDAwMCwiY3JlYXRlZEF0IjoxNzY0NTQ3MjAwMDAwLCJjcmVhdG9yIjp7ImRpc3BsYXlOYW1lIjoiU29tZW9uZSIsImlkIjoiQHNvbWVvbmU6ZXhhbXBsZS5vcmcifSwiZGV2aWNlIjoiZGV2aWNlLWIiLCJkb2N1bWVudElkIjoiZG9jdW1lbnQtcGxhbiIsImdyb3VwRW5jcnlwdGVkIjp0cnVlLCJncm91cElEIjoiIWdyb3VwOmV4YW1wbGUub3JnIiwiZ3JvdXBOYW1lIjoiVEdQOiBQbGFuIiwibWVtYmVycyI6W3siZGlzcGxheU5hbWUiOiJTb21lb25lIiwiaWQiOiJAc29tZW9uZTpleGFtcGxlLm9yZyJ9XSwibWVzc2VuZ2VyIjoiZXhhbXBsZSIsInByb2ZpbGUiOiJkZS53YXBwZW5zYy50b2dldGhlci5mb3JtYXQucmljaHRleHQvMSIsInRpdGxlIjoiUGxhbiIsInZlcnNpb24iOjF9AQEAKAEHZW50cmllcwZmb3JtYXQBdwExAA==",
+      "stateVector": "AwMCAgEBAQ==",
+      "entries": {
+        "format": "1",
+        "pad/19ca854077feaf08fe7b6ca2724bf636fb4c33d4354a8b69f59df04d1c2945b8/device-c": "{\"account\":\"@someone:example.org\",\"changedAt\":1764554400000,\"createdAt\":1764547200000,\"creator\":{\"displayName\":\"Someone\",\"id\":\"@someone:example.org\"},\"device\":\"device-c\",\"documentId\":\"document-notes\",\"groupEncrypted\":true,\"groupID\":\"!group:example.org\",\"groupName\":\"TGP: Notes\",\"members\":[{\"displayName\":\"Someone\",\"id\":\"@someone:example.org\"}],\"messenger\":\"example\",\"profile\":\"de.wappensc.together.format.richtext/1\",\"title\":\"Notes\",\"version\":1}",
+        "pad/ce6366f897d68a154485d7b0207759ddf47ae21099e7b5445b8d03ed4479e304/device-b": "{\"account\":\"@someone:example.org\",\"changedAt\":1764550800000,\"createdAt\":1764547200000,\"creator\":{\"displayName\":\"Someone\",\"id\":\"@someone:example.org\"},\"device\":\"device-b\",\"documentId\":\"document-plan\",\"groupEncrypted\":true,\"groupID\":\"!group:example.org\",\"groupName\":\"TGP: Plan\",\"members\":[{\"displayName\":\"Someone\",\"id\":\"@someone:example.org\"}],\"messenger\":\"example\",\"profile\":\"de.wappensc.together.format.richtext/1\",\"title\":\"Plan\",\"version\":1}",
+        "settings/device-c": "{\"changedAt\":1764554400000,\"device\":\"device-c\",\"values\":{\"authorColors\":{\"bool\":{\"_0\":true}}}}"
+      },
+      "beside": [],
+      "violations": [],
+      "projection": ""
+    },
+    {
+      "name": "grave-and-unknown-key",
+      "description": "An entry of a document deleted for good keeps only its documentId and the time of deletion, every other member empty; it wins over every other entry of that document. A key this profile does not know is kept unchanged and is no violation.",
+      "updates": [
+        "AQEBACgBB2VudHJpZXMGZm9ybWF0AXcBMQA=",
+        "AQEBASgBB2VudHJpZXNNcGFkL2NlNjM2NmY4OTdkNjhhMTU0NDg1ZDdiMDIwNzc1OWRkZjQ3YWUyMTA5OWU3YjU0NDViOGQwM2VkNDQ3OWUzMDQvZGV2aWNlLWEBd4cCeyJhY2NvdW50IjoiIiwiY2hhbmdlZEF0IjoxNzY0NTQ3MjAwMDAwLCJjcmVhdGVkQXQiOjE3NjQ1NDcyMDAwMDAsImNyZWF0b3IiOnsiaWQiOiIifSwiZGVsZXRlZEF0IjoxNzY0NTQ3MjAwMDAwLCJkZXZpY2UiOiJkZXZpY2UtYSIsImRvY3VtZW50SWQiOiJkb2N1bWVudC1wbGFuIiwiZ3JvdXBFbmNyeXB0ZWQiOmZhbHNlLCJncm91cElEIjoiIiwiZ3JvdXBOYW1lIjoiIiwibWVtYmVycyI6W10sIm1lc3NlbmdlciI6IiIsInRpdGxlIjoiIiwidmVyc2lvbiI6MX0A",
+        "AQEBAigBB2VudHJpZXMMZXhhbXBsZS9rZXB0AXcWYSBsYXRlciByZXZpc2lvbidzIGtleQA="
+      ],
+      "state": "AQMBACgBB2VudHJpZXMGZm9ybWF0AXcBMSgBB2VudHJpZXNNcGFkL2NlNjM2NmY4OTdkNjhhMTU0NDg1ZDdiMDIwNzc1OWRkZjQ3YWUyMTA5OWU3YjU0NDViOGQwM2VkNDQ3OWUzMDQvZGV2aWNlLWEBd4cCeyJhY2NvdW50IjoiIiwiY2hhbmdlZEF0IjoxNzY0NTQ3MjAwMDAwLCJjcmVhdGVkQXQiOjE3NjQ1NDcyMDAwMDAsImNyZWF0b3IiOnsiaWQiOiIifSwiZGVsZXRlZEF0IjoxNzY0NTQ3MjAwMDAwLCJkZXZpY2UiOiJkZXZpY2UtYSIsImRvY3VtZW50SWQiOiJkb2N1bWVudC1wbGFuIiwiZ3JvdXBFbmNyeXB0ZWQiOmZhbHNlLCJncm91cElEIjoiIiwiZ3JvdXBOYW1lIjoiIiwibWVtYmVycyI6W10sIm1lc3NlbmdlciI6IiIsInRpdGxlIjoiIiwidmVyc2lvbiI6MX0oAQdlbnRyaWVzDGV4YW1wbGUva2VwdAF3FmEgbGF0ZXIgcmV2aXNpb24ncyBrZXkA",
+      "stateVector": "AQED",
+      "entries": {
+        "example/kept": "a later revision's key",
+        "format": "1",
+        "pad/ce6366f897d68a154485d7b0207759ddf47ae21099e7b5445b8d03ed4479e304/device-a": "{\"account\":\"\",\"changedAt\":1764547200000,\"createdAt\":1764547200000,\"creator\":{\"id\":\"\"},\"deletedAt\":1764547200000,\"device\":\"device-a\",\"documentId\":\"document-plan\",\"groupEncrypted\":false,\"groupID\":\"\",\"groupName\":\"\",\"members\":[],\"messenger\":\"\",\"title\":\"\",\"version\":1}"
+      },
+      "beside": [],
+      "violations": [],
+      "projection": ""
+    },
+    {
+      "name": "violations",
+      "description": "A state no writer of this profile makes: a value that is no JSON under a known key, and a format value other than \"1\". A reader ignores such a value.",
+      "updates": [
+        "AQEBACgBB2VudHJpZXMGZm9ybWF0AXcBMQA=",
+        "AQIBASgBB2VudHJpZXMRc2V0dGluZ3MvZGV2aWNlLWEBdwhub3QgSlNPTqgBAAF3ATIBAQEAAQ=="
+      ],
+      "state": "AQMBACEBB2VudHJpZXMGZm9ybWF0ASgBB2VudHJpZXMRc2V0dGluZ3MvZGV2aWNlLWEBdwhub3QgSlNPTqgBAAF3ATIBAQEAAQ==",
+      "stateVector": "AQED",
+      "entries": {
+        "format": "2",
+        "settings/device-a": "not JSON"
+      },
+      "beside": [],
+      "violations": [
+        "format: \"2\" instead of \"1\"",
+        "the value of settings/device-a is no JSON"
+      ],
+      "projection": ""
+    }
+  ]
+}
